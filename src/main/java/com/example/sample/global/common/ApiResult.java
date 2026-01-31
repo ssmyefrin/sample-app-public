@@ -11,7 +11,7 @@ import org.springframework.http.HttpStatus;
 import java.time.LocalDateTime;
 
 /**
- * ApiResponse
+ * ApiResult
  *
  * @author : hhh
  * @version 1.0
@@ -21,7 +21,7 @@ import java.time.LocalDateTime;
 @Builder
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class ApiResponse<T> {
+public class ApiResult<T> {
 
     private final boolean success;
     private final int code;
@@ -30,8 +30,8 @@ public class ApiResponse<T> {
     @Builder.Default
     private final LocalDateTime timestamp = LocalDateTime.now();
 
-    public static <T> ApiResponse<T> ok(T data) {
-        return ApiResponse.<T>builder()
+    public static <T> ApiResult<T> ok(T data) {
+        return ApiResult.<T>builder()
                 .success(true)
                 .code(HttpStatus.OK.value())
                 .message("success")
@@ -39,25 +39,24 @@ public class ApiResponse<T> {
                 .build();
     }
 
-
-    public static <T> ApiResponse<T> ok() {
-        return ApiResponse.<T>builder()
+    public static <T> ApiResult<T> ok() {
+        return ApiResult.<T>builder()
                 .success(true)
                 .code(HttpStatus.OK.value())
                 .message("success")
                 .build();
     }
 
-    public static <T> ApiResponse<T> nok(CommonErrorCode errorCode) {
-        return ApiResponse.<T>builder()
+    public static <T> ApiResult<T> nok(CommonErrorCode errorCode) {
+        return ApiResult.<T>builder()
                 .success(false)
                 .code(errorCode.getHttpStatus().value())
                 .message(errorCode.getMessage())
                 .build();
     }
 
-    public static <T> ApiResponse<T> nok(CommonErrorCode errorCode, String message) {
-        return ApiResponse.<T>builder()
+    public static <T> ApiResult<T> nok(CommonErrorCode errorCode, String message) {
+        return ApiResult.<T>builder()
                 .success(false)
                 .code(errorCode.getHttpStatus().value())
                 .message(message)

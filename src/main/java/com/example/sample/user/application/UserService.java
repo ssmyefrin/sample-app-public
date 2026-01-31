@@ -7,6 +7,7 @@ import com.example.sample.global.security.jwt.JwtTokenProvider;
 import com.example.sample.user.controller.dto.LoginRequest;
 import com.example.sample.user.controller.dto.LoginResponse;
 import com.example.sample.user.controller.dto.SignUpRequest;
+import com.example.sample.user.controller.dto.UserInfoResponse;
 import com.example.sample.user.domain.User;
 import com.example.sample.user.domain.UserReader;
 import com.example.sample.user.domain.UserStore;
@@ -78,6 +79,24 @@ public class UserService {
                 .name(user.getDisplayName())
                 .email(user.getEmail())
                 .token(token)
+                .build();
+    }
+
+    /**
+     * 회원 정보 조회
+     *
+     * @param username
+     * @return
+     */
+    @Transactional(readOnly = true)
+    public UserInfoResponse getUserInfo(String username) {
+        User user = userReader.findByUsername(username)
+                .orElseThrow(() -> new CommonException(SampleErrorCode.USER_NOT_FOUND));
+        return UserInfoResponse.builder()
+                .userId(user.getUsername())
+                .name(user.getDisplayName())
+                .email(user.getEmail())
+                .role(user.getRole())
                 .build();
     }
 }

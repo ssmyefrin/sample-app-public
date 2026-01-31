@@ -1,6 +1,6 @@
 package com.example.sample.global.security;
 
-import com.example.sample.global.common.ApiResponse;
+import com.example.sample.global.common.ApiResult;
 import com.example.sample.global.error.CommonErrorCode;
 import com.example.sample.global.error.SampleErrorCode;
 import com.example.sample.global.security.jwt.JwtConstants;
@@ -31,7 +31,8 @@ public class CustomAuthenticationEntryPoint implements AuthenticationEntryPoint 
     private final ObjectMapper objectMapper;
 
     @Override
-    public void commence(HttpServletRequest request, HttpServletResponse response, AuthenticationException authException) throws IOException, ServletException {
+    public void commence(HttpServletRequest request, HttpServletResponse response,
+            AuthenticationException authException) throws IOException, ServletException {
 
         // 1. JwtAuthenticationFilter에서 넣어둔 에러 코드 꺼내기
         Object exception = request.getAttribute(JwtConstants.EXCEPTION_ATTRIBUTE);
@@ -60,8 +61,8 @@ public class CustomAuthenticationEntryPoint implements AuthenticationEntryPoint 
         response.setContentType("application/json;charset=UTF-8");
         response.setStatus(errorCode.getHttpStatus().value()); // 401
 
-        // 바디 설정 (ApiResponse 양식 그대로!)
-        ApiResponse<Void> body = ApiResponse.nok(errorCode);
+        // 바디 설정 (ApiResult 양식 그대로!)
+        ApiResult<Void> body = ApiResult.nok(errorCode);
 
         // JSON 변환 및 쓰기
         String jsonResult = objectMapper.writeValueAsString(body);
