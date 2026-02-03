@@ -1,5 +1,7 @@
 package com.example.sample.user.infrastructure;
 
+import com.example.sample.global.error.CommonException;
+import com.example.sample.global.error.SampleErrorCode;
 import com.example.sample.user.domain.User;
 import com.example.sample.user.domain.UserStore;
 import com.example.sample.user.infrastructure.entity.UserEntity;
@@ -15,7 +17,14 @@ public class UserStoreImpl implements UserStore {
 
     @Override
     public User save(User user) {
-        UserEntity entity = UserMapper.MAPPER.toEntity(user);
-        return UserMapper.MAPPER.toDomain(userJpaRepository.save(entity));
+        if (user.getId() == null) {
+            UserEntity entity = UserMapper.MAPPER.toEntity(user);
+            return UserMapper.MAPPER.toDomain(userJpaRepository.save(entity));
+        }
+        UserEntity existing = userJpaRepository.findById(user.getId())
+                .orElseThrow(() -> new CommonException(SampleErrorCode.USER_NOT_FOUND));
+
+        UserMapper.MAPPER.updateEntityFromDomain(user, existing);
+        return UserMapper.MAPPER.toDomain(existing);
     }
 }

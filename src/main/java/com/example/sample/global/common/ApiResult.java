@@ -11,11 +11,12 @@ import org.springframework.http.HttpStatus;
 import java.time.LocalDateTime;
 
 /**
- * ApiResult
- *
- * @author : hhh
- * @version 1.0
- * @date : 1/31/26
+
+ - ApiResult
+ -
+ - @author : hhh
+ - @version 1.0
+ - @date : 1/31/26
  */
 @Getter
 @Builder
@@ -50,7 +51,7 @@ public class ApiResult<T> {
     public static <T> ApiResult<T> nok(CommonErrorCode errorCode) {
         return ApiResult.<T>builder()
                 .success(false)
-                .code(errorCode.getHttpStatus().value())
+                .code(errorCode.getCode())
                 .message(errorCode.getMessage())
                 .build();
     }
@@ -58,7 +59,7 @@ public class ApiResult<T> {
     public static <T> ApiResult<T> nok(CommonErrorCode errorCode, String message) {
         return ApiResult.<T>builder()
                 .success(false)
-                .code(errorCode.getHttpStatus().value())
+                .code(errorCode.getCode())
                 .message(message)
                 .build();
     }

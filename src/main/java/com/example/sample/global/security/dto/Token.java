@@ -11,10 +11,10 @@ import lombok.Getter;
  * @date : 1/31/26
  */
 @Builder
-@Getter
-public class Token {
-    private String grantType;
-    private String accessToken;
-    private String refreshToken;
-    private Long accessTokenExpiresIn;
+public record Token(
+        String grantType,
+        String accessToken,
+        String refreshToken,
+        Long accessTokenExpiresIn
+) {
 }

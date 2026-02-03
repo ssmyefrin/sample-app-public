@@ -23,10 +23,8 @@ spring:
         default_batch_fetch_size: 100
 
 jwt:
-  # 변수명: secretKey
   secret-key: vms7A36J9rf6yYnc7A36J9rf6yYnc7A36J9rf6yYnc7A36J9rf6yYnc7A36J9rf6yYnc
-  # 변수명: accessTokenExpiration (30분)
+  # 30분
   access-token-expiration: 1800000
-  # 변수명: refreshTokenExpiration (7일)
+  # 7일
   refresh-token-expiration: 604800000
-  # header, prefix는 삭제함 (JwtConstants 상수로 사용)

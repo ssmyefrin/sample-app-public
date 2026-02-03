@@ -4,4 +4,5 @@ import java.util.Optional;
 
 public interface UserReader {
     Optional<User> findByUsername(String username);
+    User getByUsername(String username);
 }

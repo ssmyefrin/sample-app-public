@@ -13,12 +13,12 @@ import java.util.List;
  * @date : 1/31/26
  */
 @Getter
-public class PageResponse<T> {
+public class PageResult<T> {
 
     private final List<T> content;
     private final PageInfo pageInfo;
 
-    public PageResponse(Page<T> pageData) {
+    public PageResult(Page<T> pageData) {
         this.content = pageData.getContent();
         this.pageInfo = new PageInfo(
                 pageData.getNumber() + 1,
