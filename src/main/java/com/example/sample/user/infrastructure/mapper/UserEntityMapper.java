@@ -1,8 +1,11 @@
 package com.example.sample.user.infrastructure.mapper;
 
+import com.example.sample.global.common.mapper.EntityMapper;
 import com.example.sample.user.domain.User;
 import com.example.sample.user.infrastructure.entity.UserEntity;
 import org.springframework.stereotype.Component;
+
+import java.util.List;
 
 /**
  *
@@ -13,13 +16,9 @@ import org.springframework.stereotype.Component;
  * @since 2026-02-03
  */
 @Component
-public class UserEntityMapper {
+public class UserEntityMapper implements EntityMapper<User, UserEntity> {
 
-    /**
-     * User (Domain) -> UserEntity
-     * @param domain
-     * @return
-     */
+    @Override
     public UserEntity toEntity(User domain) {
         if (domain == null) return null;
 
@@ -35,12 +34,7 @@ public class UserEntityMapper {
                 .build();
     }
 
-
-    /**
-     * UserEntity -> User (Domain)
-     * @param entity
-     * @return
-     */
+    @Override
     public User toDomain(UserEntity entity) {
         if (entity == null) return null;
 
@@ -56,5 +50,13 @@ public class UserEntityMapper {
                 .build();
     }
 
+    @Override
+    public List<User> toDomainList(List<UserEntity> entityList) {
+        return entityList == null ? List.of() : entityList.stream().map(this::toDomain).toList();
+    }
 
+    @Override
+    public List<UserEntity> toEntityList(List<User> domainList) {
+        return domainList == null ? List.of() : domainList.stream().map(this::toEntity).toList();
+    }
 }
