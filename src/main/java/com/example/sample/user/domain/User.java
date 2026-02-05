@@ -19,7 +19,7 @@ public class User {
     private final UserRole role;
     private final UserStatus status;
     private final LocalDateTime lastLoginAt;
-
+    
     /**
      * 사용자 생성
      * @param username
@@ -92,15 +92,18 @@ public class User {
                 .build();
     }
 
+    /**
+     * 회원 탈퇴
+     * @return
+     */
     public User withdraw() {
-        // 이미 탈퇴한 경우 방어 로직 (선택 사항)
-        if (this.status == UserStatus.DELETED) {
+        // 이미 탈퇴한 경우
+        if (this.status == UserStatus.DELETED)
             throw new CommonException(SampleErrorCode.ALREADY_WITHDRAWN);
-        }
-
         return this.toBuilder()
                 .status(UserStatus.DELETED)
                 .build();
     }
+
 
 }

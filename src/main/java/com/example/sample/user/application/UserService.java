@@ -4,6 +4,7 @@ import com.example.sample.global.error.CommonException;
 import com.example.sample.global.error.SampleErrorCode;
 import com.example.sample.global.security.dto.Token;
 import com.example.sample.global.security.jwt.JwtTokenProvider;
+import com.example.sample.user.application.command.ChangePasswordCommand;
 import com.example.sample.user.application.command.LoginCommand;
 import com.example.sample.user.application.command.SignUpCommand;
 import com.example.sample.user.application.command.UpdateUserCommand;
@@ -31,80 +32,96 @@ public class UserService {
 
     /**
      * 회원가입
-     * 
      * @param command
      */
     @Transactional
     public void signUp(SignUpCommand command) {
         // 중복체크
-        if (userReader.findByUsername(command.username()).isPresent()) {
-            throw new CommonException(SampleErrorCode.LOGIN_DUPLICATE_USERNAME);
-        }
-        // 비밀번호 세팅
+        validateDuplicate(command.username(), command.email());
+        // 비밀번호 암호화
         String encodedPassword = passwordEncoder.encode(command.password());
-        // 가입
+        // 저장
         User user = User.create(
                 command.username(),
                 encodedPassword,
                 command.displayName(),
                 command.email());
-        userStore.save(user);
+        userStore.create(user);
     }
 
     /**
-     * 로그인수행
-     * 
+     * 로그인
      * @param command
      * @return
      */
     @Transactional
     public LoginResult login(LoginCommand command) {
-        // ID 체크
+        // 유저 상태 체크
         User user = userReader.getByUsername(command.username());
-        // 상태체크
-        if (!user.isActive())
-            throw new CommonException(SampleErrorCode.USER_NOT_ACTIVE);
-        // 비번 체크
+        if (!user.isActive()) throw new CommonException(SampleErrorCode.USER_NOT_ACTIVE);
+        // 비밀번호 체크
         user.validatePassword(command.password(), passwordEncoder);
+        // 접속시간 갱신
         User loggedInUser = user.loginSuccess();
-        userStore.save(loggedInUser);
-
-        // 토큰발급
+        userStore.update(loggedInUser);
+        // 토큰생성
         Authentication authentication = new UsernamePasswordAuthenticationToken(
                 loggedInUser.getUsername(), "", List.of(new SimpleGrantedAuthority("ROLE_" + loggedInUser.getRole())));
         Token token = jwtTokenProvider.generateToken(authentication);
-
         return LoginResult.from(loggedInUser, token);
     }
 
     /**
-     * 내 정보 수정
-     * 
+     * 회원정보 수정
      * @param command
      */
     @Transactional
     public void updateInfo(UpdateUserCommand command) {
-        // ID 체크
+        // 회원조회
         User user = userReader.getByUsername(command.username());
-        System.out.println("user:" + command.displayName() + "/" + command.email());
-        // 업데이트
+        // 수정된 정보 저장
         User updatedUser = user.updateInfo(command.displayName(), command.email());
-        userStore.save(updatedUser);
+        userStore.update(updatedUser);
     }
-    
 
     /**
-     * 회원 탈퇴
-     * 
+     * 회원탈퇴(soft delete)
      * @param username
      */
     @Transactional
     public void withdraw(String username) {
-        // ID 체크
+        // 회원조회 및 탈퇴체크
         User user = userReader.getByUsername(username);
-        // 상태변경
         User withdrawnUser = user.withdraw();
-        userStore.save(withdrawnUser);
+        // 탈퇴
+        userStore.softDelete(withdrawnUser);
+    }
+
+    /**
+     * 비밀번호 변경
+     * @param command
+     */
+    @Transactional
+    public void changePassword(ChangePasswordCommand command) {
+        // 회원조회
+        User user = userReader.getByUsername(command.username());
+        // 현재 비번 검증
+        user.validatePassword(command.oldPassword(), passwordEncoder);
+        // 비번 변경
+        String encodedNewPassword = passwordEncoder.encode(command.newPassword());
+        User updatedUser = user.changePassword(encodedNewPassword);
+        // 저장
+        userStore.update(updatedUser);
+    }
+
+    /**
+     * 중복체크
+     * @param username
+     * @param email
+     */
+    private void validateDuplicate(String username, String email) {
+        if (userReader.isDuplicateUsername(username)) throw new CommonException(SampleErrorCode.DUPLICATE_USERNAME);
+        if (userReader.isDuplicateEmail(email)) throw new CommonException(SampleErrorCode.DUPLICATE_USEREMAIL);
     }
 
 }

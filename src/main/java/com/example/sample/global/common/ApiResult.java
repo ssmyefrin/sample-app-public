@@ -11,12 +11,11 @@ import org.springframework.http.HttpStatus;
 import java.time.LocalDateTime;
 
 /**
-
- - ApiResult
- -
- - @author : hhh
- - @version 1.0
- - @date : 1/31/26
+ * ApiResult
+ *
+ * @author : hhh
+ * @version 1.0
+ * @date : 1/31/26
  */
 @Getter
 @Builder

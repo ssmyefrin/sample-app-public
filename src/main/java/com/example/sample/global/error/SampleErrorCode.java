@@ -30,12 +30,13 @@ public enum SampleErrorCode implements CommonErrorCode{
 
     /** 로그인 관련 에러 **/
     LOGIN_FAILED(HttpStatus.UNAUTHORIZED, 5000, "아이디 또는 비밀번호가 일치하지 않습니다."),
-    LOGIN_DUPLICATE_USERNAME(HttpStatus.CONFLICT, 5001, "이미 존재하는 아이디입니다."),
 
     /** 사용자 관련 에러 **/
     USER_NOT_FOUND(HttpStatus.NOT_FOUND, 6000, "존재하지 않는 사용자입니다."),
     ALREADY_WITHDRAWN(HttpStatus.CONFLICT,6001, "이미 탈퇴한 회원입니다."),
-    USER_NOT_ACTIVE(HttpStatus.FORBIDDEN, 6003, "활성화된 사용자가 아닙니다."),
+    DUPLICATE_USERNAME(HttpStatus.CONFLICT, 6002, "이미 존재하는 아이디입니다."),
+    DUPLICATE_USEREMAIL(HttpStatus.CONFLICT, 6003, "이미 존재하는 Email입니다."),
+    USER_NOT_ACTIVE(HttpStatus.FORBIDDEN, 6004, "활성화된 사용자가 아닙니다."),
 
     /** 공통 에러 **/
     INVALID_INPUT_VALUE(HttpStatus.BAD_REQUEST, 7000, "입력값 오류 입니다."),

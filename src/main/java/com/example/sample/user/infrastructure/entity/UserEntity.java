@@ -9,18 +9,23 @@ import lombok.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "USERS")
+@Table(
+        name = "USERS",
+        uniqueConstraints = {
+                @UniqueConstraint(name = "UK_USERS_USERNAME", columnNames = "USERNAME"),
+                @UniqueConstraint(name = "UK_USERS_EMAIL", columnNames = "EMAIL")
+        }
+)
 @Getter
 @Builder
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor
 public class UserEntity extends BaseEntity {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true, length = 50)
+    @Column(nullable = false, length = 50)
     private String username;
 
     @Column(nullable = false)
@@ -29,7 +34,7 @@ public class UserEntity extends BaseEntity {
     @Column(nullable = false, length = 50)
     private String displayName;
 
-    @Column(unique = true)
+    @Column
     private String email;
 
     @Enumerated(EnumType.STRING)
@@ -41,4 +46,5 @@ public class UserEntity extends BaseEntity {
     private UserStatus status;
 
     private LocalDateTime lastLoginAt;
+
 }

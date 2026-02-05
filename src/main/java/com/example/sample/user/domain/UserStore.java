@@ -1,5 +1,7 @@
 package com.example.sample.user.domain;
 
 public interface UserStore {
-    User save(User user);
+    void create(User user);
+    void update(User user);
+    void softDelete(User user);
 }

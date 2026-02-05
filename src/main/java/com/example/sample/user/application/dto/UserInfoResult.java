@@ -4,12 +4,11 @@ import com.example.sample.user.domain.User;
 import com.example.sample.user.domain.UserRole;
 
 /**
-
- - UserInfoResult
- -
- - @author : hhh
- - @version 1.0
- - @since 2026-02-03
+ * UserInfoResult
+ *
+ * @author : hhh
+ * @version 1.0
+ * @date : 1/31/26
  */
 public record UserInfoResult(
         String username,

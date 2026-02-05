@@ -10,12 +10,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
-
- - UserQueryService
- -
- - @author : hhh
- - @version 1.0
- - @since 2026-02-03
+ * UserQueryService
+ *
+ * @author : hhh
+ * @version 1.0
+ * @date : 1/31/26
  */
 @Service
 @RequiredArgsConstructor

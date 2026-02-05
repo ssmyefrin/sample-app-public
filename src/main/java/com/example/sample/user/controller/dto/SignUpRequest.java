@@ -7,14 +7,12 @@ import jakarta.validation.constraints.NotBlank;
 
 @Schema(description = "회원가입 요청")
 public record SignUpRequest(
-                @NotBlank @Schema(description = "사용자 아이디", example = "abc1234") String username,
+        @NotBlank @Schema(description = "사용자 아이디", example = "abc1234") String username,
 
-                @NotBlank @Schema(description = "비밀번호") String password,
+        @NotBlank @Schema(description = "비밀번호") String password,
 
-                @NotBlank @Schema(description = "사용자 이름", example = "홍길동") String displayName,
+        @NotBlank @Schema(description = "사용자 이름", example = "홍길동") String displayName,
 
-                @Email @Schema(description = "이메일", example = "dev@gmail.com") String email) {
-        public SignUpCommand toCommand() {
-                return new SignUpCommand(username, password, displayName, email);
-        }
+        @Email @Schema(description = "이메일", example = "dev@gmail.com") String email) {
+
 }

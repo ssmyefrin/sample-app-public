@@ -12,6 +12,14 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDateTime;
 
+
+/**
+ * BaseEntity
+ *
+ * @author : hhh
+ * @version 1.0
+ * @date : 1/31/26
+ */
 @Getter
 @MappedSuperclass
 @EntityListeners(AuditingEntityListener.class)
@@ -25,7 +33,13 @@ public abstract class BaseEntity {
     @Column(name = "CREATED_BY", updatable = false)
     private String createdBy;
 
-    @LastModifiedDate
+    @LastModifiedDate/**
+     * CurrentUserId
+     *
+     * @author : hhh
+     * @version 1.0
+     * @date : 1/31/26
+     */
     @Column(name = "UPDATED_AT", nullable = false)
     private LocalDateTime updatedAt;
 
