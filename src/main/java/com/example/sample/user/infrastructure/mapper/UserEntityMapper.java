@@ -8,19 +8,19 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 /**
- *
- * UserEntityMapper
- *
+ * UserEntityMapper - Domain ↔ Entity 변환
+ * 
  * @author : hhh
  * @version 1.0
- * @since 2026-02-03
+ * @since 2026-02-04
  */
 @Component
 public class UserEntityMapper implements EntityMapper<User, UserEntity> {
 
     @Override
     public UserEntity toEntity(User domain) {
-        if (domain == null) return null;
+        if (domain == null)
+            return null;
 
         return UserEntity.builder()
                 .id(domain.getId())
@@ -32,12 +32,13 @@ public class UserEntityMapper implements EntityMapper<User, UserEntity> {
                 .status(domain.getStatus())
                 .lastLoginAt(domain.getLastLoginAt())
                 .build();
+
     }
 
     @Override
     public User toDomain(UserEntity entity) {
-        if (entity == null) return null;
-
+        if (entity == null)
+            return null;
         return User.builder()
                 .id(entity.getId())
                 .username(entity.getUsername())
@@ -48,6 +49,7 @@ public class UserEntityMapper implements EntityMapper<User, UserEntity> {
                 .status(entity.getStatus())
                 .lastLoginAt(entity.getLastLoginAt())
                 .build();
+
     }
 
     @Override
