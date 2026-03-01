@@ -1,14 +1,14 @@
-# AI RAG Sample App
+# Sample App
 
-AI RAG(Retrieval-Augmented Generation)를 위한 샘플 애플리케이션입니다.  
-회원가입 및 로그인 기능과 공지사항 게시판 기능을 제공합니다.
+DDD(Domain-Driven Design) + Clean Architecture 기반의 Spring Boot 샘플 애플리케이션입니다.  
+회원가입, 로그인, 회원정보 관리 등의 기능을 제공합니다.
 
 ## 🛠 기술 스택 (Tech Stack)
 
 - **Language**: Java 21
 - **Framework**: Spring Boot 3.4.2
 - **Build Tool**: Gradle (Groovy)
-- **Architecture**: DDD (Domain-Driven Design)
+- **Architecture**: DDD (Domain-Driven Design) + Clean Architecture
 - **Security**: Spring Security, JWT
 - **Database**: H2 (Embedded)
 - **ORM**: JPA (Spring Data JPA)
@@ -17,14 +17,17 @@ AI RAG(Retrieval-Augmented Generation)를 위한 샘플 애플리케이션입니
 
 ## 📂 프로젝트 구조 (Architecture)
 
-이 프로젝트는 **DDD (Domain-Driven Design)** 원칙에 따라 설계되었습니다.
+이 프로젝트는 **DDD (Domain-Driven Design) + Clean Architecture** 원칙에 따라 설계되었습니다.
 
 - **Structure**
   ```
   src/main/java/com/example/sample
   ├── global    # 전역 공통 설정 (Config, Security, Exception 등)
-  ├── user      # 회원 도메인 (회원가입, 로그인)
-  └── notice    # 공지사항 도메인
+  └── user      # 회원 도메인 (회원가입, 로그인, 회원정보 관리)
+        ├── domain          # 도메인 모델 및 인터페이스
+        ├── application     # 유스케이스 (Command/Service)
+        ├── infrastructure  # JPA Repository 구현체
+        └── controller      # REST API
   ```
 
 ## 🚀 실행 방법 (How to Run)
@@ -43,12 +46,11 @@ AI RAG(Retrieval-Augmented Generation)를 위한 샘플 애플리케이션입니
   - Password: (비어있음)
 
 ## ✨ 주요 기능
-1. **회원 (User)**
-   - 회원가입
-   - 로그인 (JWT 발급)
-   - 내 정보 조회
 
-2. **공지사항 (Notice)**
-   - 공지사항 목록 조회
-   - 공지사항 상세 조회
-   - 공지사항 등록/수정/삭제 (관리자)
+**회원 (User)**
+- 회원가입
+- 로그인 (JWT 발급)
+- 내 정보 조회
+- 회원정보 수정
+- 비밀번호 변경
+- 회원탈퇴 (Soft Delete)
